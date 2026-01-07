@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Algorithm Project | Definitions</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/codes.css">
+  <!-- Highlight.js theme -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Definitions: Big O, Time/Space complexity, graph basics, and quick algorithm definitions.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">Algo Revision</div>
+
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="important.html">Important</a></li>
+      <li><a href="codes.html">Codes</a></li>
+      <li><a href="definitions.html" class="active">Definitions</a></li>
+      <li><a href="comparisons.html">Comparisons</a></li>
+      <li><a href="other.html">Other</a></li>
+      <li><a href="knapsack.html">Knapsack</a></li>
+      <li><a href="mcq.html">MCQ</a></li>
+    </ul>
+  <button class="theme-toggle" aria-label="Toggle theme">🌓</button>
+  </nav>
+
+  <div class="page-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3>Definitions</h3>
+      <ul class="sidebar-links">
+        <li><a href="#algorithm">Algorithm</a></li>
+        <li><a href="#time-complexity">Time Complexity</a></li>
+        <li><a href="#space-complexity">Space Complexity</a></li>
+        <li><a href="#big-o">Big O Notation</a></li>
+        <li><a href="#cases">Best / Worst / Average Case</a></li>
+        <li><a href="#graph">Graph</a></li>
+        <li><a href="#quick">Quick Algorithm Definitions</a></li>
+        <li><a href="#other-def">Other Definitions</a></li>
+      </ul>
+    </aside>
+
+    <!-- Content -->
+    <main class="page-content">
+
+      <header class="page-header">
+        <h1>Definitions</h1>
+        <p>
+          This page explains the most important algorithm definitions
+          from the syllabus in a clear and exam-oriented way.
+        </p>
+        <p>
+          الشرح عربي Mix علشان الفهم،
+          وبعده تعريف إنجليزي أكاديمي.
+        </p>
+      </header>
+
+      <!-- Algorithm -->
+      <section id="algorithm" class="definition-section">
+        <h2>Algorithm</h2>
+
+        <div class="arabic-text">
+          <strong>Arabic (Mix):</strong><br>
+          Algorithm هو <strong>step by step procedure to solve a problem</strong>.
+          يعني مجموعة خطوات واضحة ومنظمة، بتمشي بترتيب منطقي
+          علشان نحل مشكلة معينة.
+          الخطوات دي لازم تكون محددة، ليها بداية ونهاية،
+          وتنفع تتنفذ باستخدام computer.
+        </div>
+
+        <p><strong>English:</strong><br>
+          An algorithm is a step-by-step procedure used to solve a problem.
+          It consists of a finite set of well-defined instructions
+          that produce an output for a given input.
+        </p>
+      </section>
+
+      <!-- Time Complexity -->
+      <section id="time-complexity" class="definition-section">
+        <h2>Time Complexity</h2>
+
+        <div class="arabic-text">
+          <strong>Arabic (Mix):</strong><br>
+          Time Complexity بتقيس عدد العمليات أو الوقت
+          اللي algorithm بتحتاجه علشان تشتغل،
+          وده بيكون بالنسبة لحجم ال input (n).
+          الهدف منها إننا نقارن بين أداء الخوارزميات
+          لما حجم البيانات يكبر.
+        </div>
+
+        <p><strong>English:</strong><br>
+          Time complexity measures how the running time of an algorithm
+          increases as the size of the input increases.
+        </p>
+      </section>
+
+      <!-- Space Complexity -->
+      <section id="space-complexity" class="definition-section">
+        <h2>Space Complexity</h2>
+
+        <div class="arabic-text">
+          <strong>Arabic (Mix):</strong><br>
+          Space Complexity بتقيس كمية ال memory
+          اللي algorithm بتستخدمها أثناء التنفيذ،
+          سواء variables أو data structures إضافية،
+          غير ال input نفسه.
+        </div>
+
+        <p><strong>English:</strong><br>
+          Space complexity measures the amount of memory space
+          required by an algorithm during execution.
+        </p>
+      </section>
+
+      <!-- Big O -->
+      <section id="big-o" class="definition-section">
+        <h2>Big O Notation</h2>
+
+        <div class="arabic-text">
+          <strong>Arabic (Mix):</strong><br>
+          Big O Notation طريقة رياضية
+          بنستخدمها علشان نوصف
+          Time أو Space Complexity
+          في أسوأ حالة (Worst Case).
+          بتركّز على معدل النمو
+          وبتتجاهل الثوابت.
+        </div>
+
+        <p><strong>English:</strong><br>
+          Big O notation is used to describe the upper bound
+          of an algorithm’s complexity in the worst case.
+        </p>
+      </section>
+
+      <!-- Cases -->
+      <section id="cases" class="definition-section">
+        <h2>Best, Worst and Average Case</h2>
+
+        <div class="arabic-text">
+          <strong>Arabic (Mix):</strong><br>
+          Best Case هو أقل وقت ممكن ال algorithm يشتغل فيه،
+          Worst Case هو أكبر وقت ممكن،
+          و Average Case هو الأداء المتوقع
+          بين كل الحالات المختلفة.
+        </div>
+
+        <p><strong>English:</strong><br>
+          Best case represents the minimum running time,
+          worst case represents the maximum running time,
+          and average case represents the expected running time.
+        </p>
+      </section>
+
+      <!-- Graph -->
+      <section id="graph" class="definition-section">
+        <h2>Graph</h2>
+
+        <div class="arabic-text">
+          <strong>Arabic (Mix):</strong><br>
+          Graph هو data structure
+          بيتكوّن من Nodes (Vertices)
+          و Edges بتربط بينهم،
+          وبيستخدم في تمثيل الشبكات،
+          الطرق، والـ connections.
+        </div>
+
+        <p><strong>English:</strong><br>
+          A graph is a data structure consisting of vertices
+          and edges that represent relationships between nodes.
+        </p>
+      </section>
+
+      <!-- Quick Definitions -->
+      <section id="quick" class="definition-section">
+        <h2>Quick Algorithm Definitions</h2>
+
+        <div class="arabic-text">
+          <strong>BFS:</strong><br>
+          BFS بيمشي في الجراف level by level باستخدام Queue،
+          وغالبًا بيستخدم في shortest path.
+        </div>
+        <p><strong>English:</strong> BFS traverses a graph level by level using a queue.</p>
+
+        <div class="arabic-text">
+          <strong>DFS:</strong><br>
+          DFS بيدخل في المسار للآخر وبعدين يرجع
+          باستخدام recursion أو stack.
+        </div>
+        <p><strong>English:</strong> DFS explores nodes deeply before backtracking.</p>
+
+        <div class="arabic-text">
+          <strong>Dijkstra:</strong><br>
+          Dijkstra بتجيب أقصر مسار
+          من source node لباقي ال nodes في weighted graph.
+        </div>
+        <p><strong>English:</strong> Dijkstra’s algorithm finds shortest paths from a source vertex.</p>
+      </section>
+
+      <!-- Other Definitions -->
+      <section id="other-def" class="definition-section">
+        <h2>Other Important Definitions</h2>
+
+        <div class="arabic-text">
+          <strong>Data Structure:</strong><br>
+          طريقة تنظيم وتخزين البيانات
+          علشان نستخدمها بكفاءة.
+        </div>
+        <p><strong>English:</strong> A way to organize and store data efficiently.</p>
+
+        <div class="arabic-text">
+          <strong>Stable Sorting:</strong><br>
+          Sorting Algorithm بتحافظ
+          على ترتيب العناصر المتساوية.
+        </div>
+        <p><strong>English:</strong> Keeps the relative order of equal elements.</p>
+
+        <div class="arabic-text">
+          <strong>In‑Place Algorithm:</strong><br>
+          Algorithm مش بيحتاج
+          memory إضافية كبيرة.
+        </div>
+        <p><strong>English:</strong> Uses constant extra space.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        © 2026 All Rights Reserved<br>
+        Developed by <strong>Mohamed Khaled</strong>
+      </p>
+
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/mohamed-khaled-a314792ab/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/mohamedkhaledcs" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" defer></script>
+  <script src="../js/highlight.js"></script>
+  <script src="../js/badge-inject.js"></script>
+  <script src="../js/theme.js"></script>
+
+</body>
+</html>

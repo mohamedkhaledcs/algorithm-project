@@ -1,0 +1,120 @@
+/* ===============================
+   Home Page Base
+================================ */
+.home-page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+/* ===============================
+   Home Sections
+================================ */
+.home-section {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===============================
+   Intro Section
+================================ */
+.home-section.intro {
+  text-align: center;
+  padding: 50px 30px;
+  background: linear-gradient(
+    135deg,
+    #2563eb,
+    #1e40af
+  );
+  color: #fff;
+}
+
+.home-section.intro h1 {
+  color: #fff;
+  font-size: 2.6rem;
+  margin-bottom: 16px;
+}
+
+.home-section.intro p {
+  color: #e0e7ff;
+  max-width: 700px;
+  margin: 0 auto 12px;
+  font-size: 1rem;
+}
+
+/* ===============================
+   Section Headings
+================================ */
+.home-section h2 {
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+.home-section p {
+  max-width: 700px;
+}
+
+/* ===============================
+   Home Buttons
+================================ */
+.home-section .section-btn {
+  margin-top: 14px;
+}
+
+/* ===============================
+   Exam Style Section
+================================ */
+.exam-style {
+  background: var(--bg-soft);
+  border-left: 6px solid var(--primary);
+}
+
+.exam-style h2 {
+  color: var(--primary-dark);
+}
+
+.exam-style p {
+  color: #334155;
+}
+
+/* ===============================
+   Exam Content Blocks
+================================ */
+.exam-box {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-top: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.exam-question {
+  font-weight: bold;
+  margin-top: 14px;
+  color: var(--text-main);
+}
+
+.exam-list {
+  margin: 10px 0 10px 20px;
+}
+
+.exam-list li {
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+/* ===============================
+   Responsive Home
+================================ */
+@media (max-width: 768px) {
+  .home-section.intro {
+    padding: 40px 20px;
+  }
+
+  .home-section.intro h1 {
+    font-size: 2rem;
+  }
+}

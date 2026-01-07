@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Algorithm Project | Knapsack</title>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/codes.css">
+  <!-- Highlight.js theme -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Knapsack page: greedy vs 0/1 knapsack and example problems.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+
+<body class="knapsack-page">
+
+  <!-- ================= Navbar ================= -->
+  <nav class="navbar">
+    <div class="nav-logo">Algo Revision</div>
+
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="important.html">Important</a></li>
+      <li><a href="codes.html">Codes</a></li>
+      <li><a href="definitions.html">Definitions</a></li>
+      <li><a href="comparisons.html">Comparisons</a></li>
+      <li><a href="other.html">Other</a></li>
+      <li><a href="knapsack.html" class="active">Knapsack</a></li>
+      <li><a href="mcq.html">MCQ</a></li>
+    </ul>
+  <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+  </nav>
+
+  <!-- ================= Page Layout ================= -->
+  <div class="page-layout">
+
+    <!-- ========== Sidebar ========== -->
+    <aside class="sidebar">
+      <h3>Knapsack</h3>
+
+      <ul class="sidebar-links">
+        <li><a href="#about">About Knapsack</a></li>
+        <li><a href="#zero-one">0/1 Knapsack</a></li>
+        <li><a href="#greedy">Greedy Algorithm</a></li>
+        <li><a href="#greedy-problems">Greedy Problems</a></li>
+        <li><a href="#code">Knapsack Code</a></li>
+      </ul>
+    </aside>
+
+    <!-- ========== Main Content ========== -->
+    <main class="page-content">
+
+      <header class="page-header">
+        <h1>Knapsack Algorithm</h1>
+
+        <p>
+          This page is added as a reference for the Knapsack problem.
+        </p>
+
+        <p>
+          الخوارزمية دي موجودة في المنهج،
+          لكن <strong>مش جزء من الامتحان</strong>
+          على حسب الدوك.
+        </p>
+      </header>
+
+      <!-- ================= About Knapsack ================= -->
+      <section id="about" class="knapsack-section">
+        <h2>What is Knapsack?</h2>
+
+        <p><strong>Arabic (Mix):</strong><br>
+          Knapsack Problem مسألة Optimization.
+          بيكون عندنا شنطة بسعة معينة (capacity)
+          وعندنا مجموعة items.
+          كل item ليه weight و value.
+          المطلوب نختار items بحيث:
+          مجموع الأوزان ميعديش السعة
+          ومجموع القيم يكون أكبر ما يمكن.
+        </p>
+
+        <p><strong>Arabic (Mix):</strong><br>
+          المشكلة دي موجودة في المنهج
+          بس مش بتيجي في الامتحان،
+          ومع ذلك مهمة جدًا
+        </p>
+      </section>
+
+      <!-- ================= Knapsack Code ================= -->
+      <section id="code" class="knapsack-section">
+        <h2>Knapsack — Fractional (C++) <span class="algo-badge badge-greedy"><span class="algo-dot" aria-hidden="true"></span>Greedy</span></h2>
+
+        <p>
+          Example implementation for the fractional knapsack (greedy approach).
+        </p>
+        <div class="code-wrapper">
+        <pre><code>
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+struct Item {
+    int value, weight;
+};
+
+bool cmp(Item a, Item b) {
+    return (double)a.value / a.weight > (double)b.value / b.weight;
+}
+
+double fractionalKnapsack(int W, Item a[], int n) {
+    sort(a, a + n, cmp);
+
+    double ans = 0.0;
+
+    for (int i = 0; i < n; i++) {
+        if (a[i].weight <= W) {
+            W -= a[i].weight;
+            ans += a[i].value;
+        } else {
+            ans += a[i].value * ((double)W / a[i].weight);
+            break;
+        }
+    }
+
+    return ans;
+}
+        </code></pre>
+        </div>
+
+        <p><strong>Note:</strong> This page includes code only — C++ code blocks are not compiled in the browser.</p>
+      </section>
+          لأنها بتفهمك الفرق بين
+          Greedy و Dynamic Programming.
+        </p>
+
+        <p><strong>English:</strong><br>
+          The Knapsack Problem is an optimization problem
+          where items with given weights and values
+          are selected to maximize total value
+          without exceeding a fixed capacity.
+        </p>
+      </section>
+
+      <!-- ================= 0/1 Knapsack ================= -->
+      <section id="zero-one" class="knapsack-section">
+        <h2>Knapsack</h2>
+
+        <p><strong>Arabic (Mix):</strong><br>
+          في 0/1 Knapsack
+          كل item ليه اختيارين بس:
+          يا إما تاخده (1)
+          يا إما تسيبه (0).
+          مفيش كسر أو تقسيم للعنصر.
+        </p>
+
+        <p><strong>Arabic (Mix):</strong><br>
+          النوع ده غالبًا
+          مش بينفع مع Greedy،
+          وبيتحل باستخدام
+          Dynamic Programming
+          لأن أفضل اختيار دلوقتي
+          مش شرط يدي أفضل حل نهائي.
+        </p>
+
+        <p><strong>English:</strong><br>
+          In 0/1 Knapsack, each item can either be taken
+          or not taken.
+          Fractional selection is not allowed,
+          and the problem is usually solved
+          using Dynamic Programming.
+        </p>
+      </section>
+
+      <!-- ================= Greedy Algorithm ================= -->
+      <section id="greedy" class="knapsack-section">
+        <h2>Greedy Algorithm</h2>
+
+        <p><strong>Arabic (Mix):</strong><br>
+          Greedy Algorithm معناها
+          إننا في كل خطوة
+          بناخد أحسن اختيار متاح
+          في اللحظة الحالية
+          من غير ما نفكر في المستقبل.
+        </p>
+
+        <p><strong>Arabic (Mix):</strong><br>
+          Greedy سهلة وسريعة
+          لكن مش دايمًا بتدي
+          الحل الأمثل،
+          وعلشان كده
+          مش كل المسائل تنفع لها.
+        </p>
+
+        <p><strong>English:</strong><br>
+          A greedy algorithm makes the locally optimal choice
+          at each step,
+          hoping to reach a globally optimal solution.
+        </p>
+      </section>
+
+      <!-- ================= Greedy Problems ================= -->
+      <section id="greedy-problems" class="knapsack-section">
+        <h2>Greedy Problems & Examples</h2>
+
+        <p><strong>Arabic (Mix):</strong><br>
+          نستخدم Greedy لما:
+        </p>
+
+        <ul>
+          <li>كل اختيار محلي يؤدي لحل صحيح</li>
+          <li>المشكلة ينفع تتقسم لخطوات مستقلة</li>
+          <li>مفيش تعارض بين الاختيارات</li>
+        </ul>
+
+        <p><strong>Arabic (Mix):</strong><br>
+          أمثلة على مسائل Greedy:
+        </p>
+
+        <ul>
+          <li>Fractional Knapsack</li>
+          <li>Activity Selection Problem</li>
+          <li>Coin Change (Greedy Version)</li>
+          <li>Huffman Coding</li>
+        </ul>
+
+        <p><strong>English:</strong><br>
+          Greedy problems are those where making
+          a locally optimal choice at each step
+          leads to a globally optimal solution.
+        </p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        © 2026 All Rights Reserved<br>
+        Developed by <strong>Mohamed Khaled</strong>
+      </p>
+
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/mohamed-khaled-a314792ab/" target="_blank">
+          LinkedIn
+        </a>
+        <a href="https://github.com/mohamedkhaledcs" target="_blank">
+          GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" defer></script>
+  <script src="../js/highlight.js"></script>
+  <script src="../js/badge-inject.js"></script>
+  <script src="../js/theme.js"></script>
+
+</body>
+</html>

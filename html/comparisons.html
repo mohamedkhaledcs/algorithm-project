@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Algorithm Project | Comparisons</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/codes.css">
+  <!-- Highlight.js theme -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comparisons: sorting/time-space tradeoffs, BFS vs DFS and exam tips.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">Algo Revision</div>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="important.html">Important</a></li>
+      <li><a href="codes.html">Codes</a></li>
+      <li><a href="definitions.html">Definitions</a></li>
+      <li><a href="comparisons.html" class="active">Comparisons</a></li>
+      <li><a href="other.html">Other</a></li>
+      <li><a href="knapsack.html">Knapsack</a></li>
+      <li><a href="mcq.html">MCQ</a></li>
+    </ul>
+  <button class="theme-toggle" aria-label="Toggle theme">🌓</button>
+  </nav>
+
+  <div class="page-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3>Comparisons</h3>
+      <ul class="sidebar-links">
+        <li><a href="#sorting">Sorting Algorithms</a></li>
+        <li><a href="#bfs-dfs">BFS vs DFS</a></li>
+        <li><a href="#cases">Best / Worst / Average</a></li>
+        <li><a href="#time-space">Time vs Space</a></li>
+        <li><a href="#searching">Linear vs Binary Search</a></li>
+      </ul>
+    </aside>
+
+    <!-- Content -->
+    <main class="page-content">
+
+      <header class="page-header">
+        <h1>Comparisons</h1>
+        <p>
+          This page contains syllabus-based comparisons
+          that frequently appear in exams.
+        </p>
+        <div class="arabic-text">
+          المقارنات دي مهمة جدًا في الامتحان
+          وبتقفل أسئلة كتير.
+        </div>
+      </header>
+
+      <!-- Sorting Algorithms -->
+      <section id="sorting" class="comparison-section">
+        <h2>Sorting Algorithms Comparison</h2>
+
+        <table>
+          <tr>
+            <th>Algorithm</th>
+            <th>Best</th>
+            <th>Average</th>
+            <th>Worst</th>
+            <th>Stable</th>
+            <th>In-Place</th>
+          </tr>
+          <tr>
+            <td>Bubble Sort</td>
+            <td>O(n)</td>
+            <td>O(n²)</td>
+            <td>O(n²)</td>
+            <td>Yes</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td>Insertion Sort</td>
+            <td>O(n)</td>
+            <td>O(n²)</td>
+            <td>O(n²)</td>
+            <td>Yes</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td>Heap Sort</td>
+            <td>O(n log n)</td>
+            <td>O(n log n)</td>
+            <td>O(n log n)</td>
+            <td>No</td>
+            <td>Yes</td>
+          </tr>
+        </table>
+
+        <div class="arabic-text">
+          Bubble و Insertion Algorithms سهلين في الفهم
+          وبييجوا كتير في الامتحان،
+          لكن مش efficient مع input كبير.
+          Heap Sort أسرع لكنه أعقد.
+        </div>
+      </section>
+
+      <!-- BFS vs DFS -->
+      <section id="bfs-dfs" class="comparison-section">
+        <h2>BFS vs DFS</h2>
+
+        <table>
+          <tr>
+            <th>BFS</th>
+            <th>DFS</th>
+          </tr>
+          <tr>
+            <td>Uses Queue</td>
+            <td>Uses Stack / Recursion</td>
+          </tr>
+          <tr>
+            <td>Traverses level by level</td>
+            <td>Traverses depth first</td>
+          </tr>
+          <tr>
+            <td>Finds shortest path in unweighted graph</td>
+            <td>Does not guarantee shortest path</td>
+          </tr>
+          <tr>
+            <td>More memory usage</td>
+            <td>Less memory usage</td>
+          </tr>
+        </table>
+
+        <div class="arabic-text">
+          BFS مهم جدًا في أسئلة shortest path،
+          DFS بيستخدم أكتر في التفرعات
+          و cycle detection.
+        </div>
+      </section>
+
+      <!-- Cases -->
+      <section id="cases" class="comparison-section">
+        <h2>Best, Worst and Average Case</h2>
+
+        <table>
+          <tr>
+            <th>Case</th>
+            <th>Description</th>
+            <th>Used in Analysis</th>
+          </tr>
+          <tr>
+            <td>Best Case</td>
+            <td>Minimum execution time</td>
+            <td>Rarely used</td>
+          </tr>
+          <tr>
+            <td>Worst Case</td>
+            <td>Maximum execution time</td>
+            <td>Mostly used (Big O)</td>
+          </tr>
+          <tr>
+            <td>Average Case</td>
+            <td>Expected execution time</td>
+            <td>Difficult to calculate</td>
+          </tr>
+        </table>
+
+        <div class="arabic-text">
+          في الامتحان،
+          Big O دايمًا بيعبر عن Worst Case
+          إلا لو اتقال غير كده صراحة.
+        </div>
+      </section>
+
+      <!-- Time vs Space -->
+      <section id="time-space" class="comparison-section">
+        <h2>Time Complexity vs Space Complexity</h2>
+
+        <table>
+          <tr>
+            <th>Time Complexity</th>
+            <th>Space Complexity</th>
+          </tr>
+          <tr>
+            <td>Measures execution time</td>
+            <td>Measures memory usage</td>
+          </tr>
+          <tr>
+            <td>Concerned with speed</td>
+            <td>Concerned with memory</td>
+          </tr>
+          <tr>
+            <td>Affected by loops</td>
+            <td>Affected by variables & data structures</td>
+          </tr>
+        </table>
+
+        <div class="arabic-text">
+          أحيانًا بنختار Algorithm أبطأ
+          علشان يوفر memory،
+          وده بييجي في الأسئلة النظرية.
+        </div>
+      </section>
+
+      <!-- Searching -->
+      <section id="searching" class="comparison-section">
+        <h2>Linear Search vs Binary Search</h2>
+
+        <table>
+          <tr>
+            <th>Linear Search</th>
+            <th>Binary Search</th>
+          </tr>
+          <tr>
+            <td>Works on unsorted array</td>
+            <td>Requires sorted array</td>
+          </tr>
+          <tr>
+            <td>O(n)</td>
+            <td>O(log n)</td>
+          </tr>
+          <tr>
+            <td>Simple implementation</td>
+            <td>More efficient but restricted</td>
+          </tr>
+        </table>
+
+        <div class="arabic-text">
+          Binary Search أسرع بكتير،
+          لكن شرطه الأساسي إن ال array تكون مترتبة.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        © 2026 All Rights Reserved<br>
+        Developed by <strong>Mohamed Khaled</strong>
+      </p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/mohamed-khaled-a314792ab/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/mohamedkhaledcs" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" defer></script>
+  <script src="../js/highlight.js"></script>
+  <script src="../js/badge-inject.js"></script>
+  <script src="../js/theme.js"></script>
+
+</body>
+</html>

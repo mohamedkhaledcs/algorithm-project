@@ -1,0 +1,152 @@
+/* ===============================
+   Definitions Page Base
+================================ */
+.definition-section {
+  position: relative;
+  padding: 28px;
+}
+
+/* ===============================
+   Definition Titles
+================================ */
+.definition-section h2 {
+  font-size: 1.55rem;
+  margin-bottom: 14px;
+  color: var(--primary-dark);
+}
+
+/* ===============================
+   Definition Paragraphs
+================================ */
+.definition-section p {
+  max-width: 850px;
+  margin-bottom: 12px;
+}
+
+/* ===============================
+   Arabic Definition (RTL)
+================================ */
+.definition-section .arabic {
+  direction: rtl;
+  text-align: right;
+  background: var(--bg-soft);
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border-right: 5px solid var(--primary);
+  margin: 14px 0;
+  color: #334155;
+  line-height: 1.9;
+  font-size: 0.95rem;
+}
+
+/* ===============================
+   English Definition
+================================ */
+.definition-section .english {
+  background: #ffffff;
+  padding: 14px 18px;
+  border-left: 4px solid var(--border);
+  margin: 12px 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ===============================
+   Important Keyword Highlight
+================================ */
+.definition-section strong {
+  color: var(--text-main);
+}
+
+/* ===============================
+   Big O / Complexity Box
+================================ */
+.complexity-box {
+  background: #fff7ed;
+  border-left: 5px solid #f97316;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  margin: 16px 0;
+  font-size: 0.9rem;
+}
+
+.complexity-box strong {
+  color: #c2410c;
+}
+
+/* ===============================
+   Quick Definitions Section
+================================ */
+.quick-def {
+  background: linear-gradient(
+    135deg,
+    #f0f9ff,
+    #e0f2fe
+  );
+  border-left: 6px solid #0284c7;
+}
+
+/* ===============================
+   Quick Definition Item
+================================ */
+.quick-item {
+  margin-bottom: 16px;
+}
+
+.quick-item h4 {
+  margin-bottom: 6px;
+  color: var(--text-main);
+}
+
+/* ===============================
+   Other Definitions Section
+================================ */
+.other-def {
+  background: linear-gradient(
+    135deg,
+    #f8fafc,
+    #eef2ff
+  );
+  border-left: 6px solid #6366f1;
+}
+
+/* ===============================
+   Lists Inside Definitions
+================================ */
+.definition-section ul {
+  margin: 10px 0 10px 20px;
+}
+
+.definition-section li {
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+/* ===============================
+   Divider Between Definitions
+================================ */
+.definition-section:not(:last-child)::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--border);
+  margin-top: 30px;
+}
+
+/* ===============================
+   Responsive
+================================ */
+@media (max-width: 768px) {
+  .definition-section {
+    padding: 22px;
+  }
+
+  .definition-section h2 {
+    font-size: 1.35rem;
+  }
+
+  .definition-section .arabic,
+  .definition-section .english {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,19 @@
+/* mcq.css - simple styling for the coming-soon MCQ page */
+.mcq-card { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    
+}
+.mcq-center { 
+    font-size: 3.2rem; 
+    font-weight: 700; 
+    color: var(--text-main); 
+}
+
+/* keep consistent page padding on small screens */
+@media (max-width: 900px) {
+  .mcq-center { 
+    font-size: 2.4rem; 
+  }
+}

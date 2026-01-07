@@ -1,0 +1,125 @@
+/* ===============================
+   Other Page Base
+================================ */
+.other-section {
+  padding: 28px;
+}
+
+/* ===============================
+   Section Titles
+================================ */
+.other-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+  color: var(--primary-dark);
+}
+
+/* ===============================
+   Section Description
+================================ */
+.other-section p {
+  max-width: 850px;
+  margin-bottom: 14px;
+  color: var(--text-muted);
+}
+
+/* ===============================
+   Arabic Explanation
+================================ */
+.other-section .arabic {
+  direction: rtl;
+  text-align: right;
+  background: var(--bg-soft);
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border-right: 5px solid var(--primary);
+  margin: 14px 0;
+  color: #334155;
+  line-height: 1.9;
+}
+
+/* ===============================
+   English Explanation
+================================ */
+.other-section .english {
+  background: #ffffff;
+  padding: 14px 18px;
+  border-left: 4px solid var(--border);
+  margin: 12px 0;
+  color: var(--text-muted);
+}
+
+/* ===============================
+   Topic Card
+================================ */
+.other-card {
+  background: var(--bg-card);
+  padding: 22px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+
+/* ===============================
+   Example Box
+================================ */
+.example-box {
+  background: #ecfeff;
+  border-left: 5px solid #06b6d4;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  margin: 14px 0;
+  font-size: 0.9rem;
+}
+
+.example-box strong {
+  color: #0e7490;
+}
+
+/* ===============================
+   Warning / Note Box
+================================ */
+.other-note {
+  background: #fff7ed;
+  border-left: 5px solid #f97316;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  margin: 14px 0;
+  font-size: 0.9rem;
+}
+
+/* ===============================
+   Lists
+================================ */
+.other-section ul {
+  margin: 10px 0 10px 20px;
+}
+
+.other-section li {
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+/* ===============================
+   Divider
+================================ */
+.other-section:not(:last-child)::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--border);
+  margin-top: 30px;
+}
+
+/* ===============================
+   Responsive
+================================ */
+@media (max-width: 768px) {
+  .other-section {
+    padding: 22px;
+  }
+
+  .other-section h2 {
+    font-size: 1.35rem;
+  }
+}

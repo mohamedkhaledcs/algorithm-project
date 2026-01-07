@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Algorithm Project | Codes</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/codes.css">
+  <!-- Highlight.js theme -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Algorithm Project — Codes page (C++ implementations) with copy & highlight features.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+
+<body class="codes-page">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">Algo Revision</div>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="important.html">Important</a></li>
+      <li><a href="codes.html" class="active">Codes</a></li>
+      <li><a href="definitions.html">Definitions</a></li>
+      <li><a href="comparisons.html">Comparisons</a></li>
+      <li><a href="other.html">Other</a></li>
+      <li><a href="knapsack.html">Knapsack</a></li>
+      <li><a href="mcq.html">MCQ</a></li>
+    </ul>
+  <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+  </nav>
+
+  <div class="page-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3>Codes</h3>
+      <ul class="sidebar-links">
+        <li><a href="#linear">Linear Search</a></li>
+        <li><a href="#binary">Binary Search</a></li>
+        <li><a href="#bubble">Bubble Sort</a></li>
+        <li><a href="#selection">Selection Sort</a></li>
+        <li><a href="#insertion">Insertion Sort</a></li>
+        <li><a href="#merge">Merge Sort</a></li>
+        <li><a href="#heap">Heap Sort</a></li>
+        <li><a href="#bfs">BFS</a></li>
+        <li><a href="#dfs">DFS</a></li>
+        <li><a href="#dijkstra">Dijkstra</a></li>
+        <li><a href="#knapsack">Knapsack</a></li>
+      </ul>
+    </aside>
+
+    <!-- Content -->
+    <main class="page-content">
+
+      <header class="page-header">
+        <h1>Algorithm Codes</h1>
+        <p>Complete C++ implementations (Exam / Academic style)</p>
+      </header>
+
+      <!-- Linear Search -->
+      <section id="linear" class="algorithm-section">
+        <h2>Linear Search <span class="algo-badge badge-search"><span class="algo-dot" aria-hidden="true"></span>Search</span></h2>
+        <pre><code>
+int linearSearch(int arr[], int n, int key) {
+  for (int i = 0; i < n; i++) {
+    if (arr[i] == key)
+      return i;
+  }
+  return -1;
+}
+        </code></pre>
+      </section>
+
+      <!-- Binary Search -->
+      <section id="binary" class="algorithm-section">
+        <h2>Binary Search <span class="algo-badge badge-search"><span class="algo-dot" aria-hidden="true"></span>Search</span></h2>
+        <pre><code>
+int binarySearch(int arr[], int n, int key) {
+  int left = 0, right = n - 1;
+
+  while (left <= right) {
+    int mid = (left + right) / 2;
+
+    if (arr[mid] == key)
+      return mid;
+    else if (arr[mid] < key)
+      left = mid + 1;
+    else
+      right = mid - 1;
+  }
+  return -1;
+}
+        </code></pre>
+      </section>
+
+      <!-- Bubble Sort -->
+      <section id="bubble" class="algorithm-section">
+        <h2>Bubble Sort <span class="algo-badge badge-sorting"><span class="algo-dot" aria-hidden="true"></span>Sorting</span></h2>
+        <pre><code>
+void bubbleSort(int arr[], int n) {
+  for (int i = 0; i < n - 1; i++) {
+    for (int j = 0; j < n - i - 1; j++) {
+      if (arr[j] > arr[j + 1]) {
+        swap(arr[j], arr[j + 1]);
+      }
+    }
+  }
+}
+        </code></pre>
+      </section>
+
+      <!-- Selection Sort -->
+      <section id="selection" class="algorithm-section">
+        <h2>Selection Sort</h2>
+        <pre><code>
+void selectionSort(int arr[], int n) {
+  for (int i = 0; i < n - 1; i++) {
+    int minIndex = i;
+
+    for (int j = i + 1; j < n; j++) {
+      if (arr[j] < arr[minIndex]) {
+        minIndex = j;
+      }
+    }
+    swap(arr[i], arr[minIndex]);
+  }
+}
+        </code></pre>
+      </section>
+
+      <!-- Insertion Sort -->
+      <section id="insertion" class="algorithm-section">
+        <h2>Insertion Sort <span class="algo-badge badge-sorting"><span class="algo-dot" aria-hidden="true"></span>Sorting</span></h2>
+        <pre><code>
+void insertionSort(int arr[], int n) {
+  for (int i = 1; i < n; i++) {
+    int key = arr[i];
+    int j = i - 1;
+
+    while (j >= 0 && arr[j] > key) {
+      arr[j + 1] = arr[j];
+      j--;
+    }
+    arr[j + 1] = key;
+  }
+}
+        </code></pre>
+      </section>
+
+      <!-- Merge Sort -->
+      <section id="merge" class="algorithm-section">
+        <h2>Merge Sort</h2>
+        <pre><code>
+void merge(int arr[], int l, int m, int r) {
+  int n1 = m - l + 1;
+  int n2 = r - m;
+
+  int L[n1], R[n2];
+
+  for (int i = 0; i < n1; i++)
+    L[i] = arr[l + i];
+  for (int j = 0; j < n2; j++)
+    R[j] = arr[m + 1 + j];
+
+  int i = 0, j = 0, k = l;
+
+  while (i < n1 && j < n2) {
+    if (L[i] <= R[j])
+      arr[k++] = L[i++];
+    else
+      arr[k++] = R[j++];
+  }
+
+  while (i < n1)
+    arr[k++] = L[i++];
+
+  while (j < n2)
+    arr[k++] = R[j++];
+}
+
+void mergeSort(int arr[], int l, int r) {
+  if (l < r) {
+    int m = l + (r - l) / 2;
+    mergeSort(arr, l, m);
+    mergeSort(arr, m + 1, r);
+    merge(arr, l, m, r);
+  }
+}
+        </code></pre>
+      </section>
+
+      <!-- Heap Sort -->
+      <section id="heap" class="algorithm-section">
+        <h2>Heap Sort <span class="algo-badge badge-sorting"><span class="algo-dot" aria-hidden="true"></span>Sorting</span></h2>
+        <pre><code>
+void heapify(int arr[], int n, int i) {
+  int largest = i;
+  int l = 2*i + 1;
+  int r = 2*i + 2;
+
+  if (l < n && arr[l] > arr[largest])
+    largest = l;
+  if (r < n && arr[r] > arr[largest])
+    largest = r;
+
+  if (largest != i) {
+    swap(arr[i], arr[largest]);
+    heapify(arr, n, largest);
+  }
+}
+
+void heapSort(int arr[], int n) {
+  for (int i = n/2 - 1; i >= 0; i--)
+    heapify(arr, n, i);
+
+  for (int i = n - 1; i > 0; i--) {
+    swap(arr[0], arr[i]);
+    heapify(arr, i, 0);
+  }
+}
+        </code></pre>
+      </section>
+
+      <!-- BFS -->
+      <section id="bfs" class="algorithm-section">
+        <h2>Breadth First Search (BFS) <span class="algo-badge badge-graph"><span class="algo-dot" aria-hidden="true"></span>Graph</span></h2>
+        <pre><code>
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+vector&lt;int&gt; bfs(vector&lt;vector&lt;int&gt;&gt;&amp; adj) {
+  vector&lt;bool&gt; visited(adj.size(), false);
+  vector&lt;int&gt; res;
+  queue&lt;int&gt; q;
+
+  visited[0] = true;
+  q.push(0);
+
+  while (!q.empty()) {
+    int u = q.front();
+    q.pop();
+    res.push_back(u);
+
+    for (int v : adj[u]) {
+      if (!visited[v]) {
+        visited[v] = true;
+        q.push(v);
+      }
+    }
+  }
+  return res;
+}
+        </code></pre>
+      </section>
+
+      <!-- DFS -->
+      <section id="dfs" class="algorithm-section">
+        <h2>Depth First Search (DFS)</h2>
+        <pre><code>
+#include &lt;vector&gt;
+using namespace std;
+
+void dfsRec(vector&lt;vector&lt;int&gt;&gt;&amp; adj,
+            vector&lt;bool&gt;&amp; visited,
+            int s,
+            vector&lt;int&gt;&amp; res) {
+
+  visited[s] = true;
+  res.push_back(s);
+
+  for (int v : adj[s]) {
+    if (!visited[v]) {
+      dfsRec(adj, visited, v, res);
+    }
+  }
+}
+
+vector&lt;int&gt; dfs(vector&lt;vector&lt;int&gt;&gt;&amp; adj) {
+  vector&lt;bool&gt; visited(adj.size(), false);
+  vector&lt;int&gt; res;
+  dfsRec(adj, visited, 0, res);
+  return res;
+}
+        </code></pre>
+      </section>
+
+      <!-- Dijkstra -->
+      <section id="dijkstra" class="algorithm-section">
+        <h2>Dijkstra Algorithm <span class="algo-badge badge-graph"><span class="algo-dot" aria-hidden="true"></span>Graph</span></h2>
+        <pre><code>
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;climits&gt;
+using namespace std;
+
+void dijkstra(vector&lt;vector&lt;pair&lt;int, int&gt;&gt;&amp; adj, int src) {
+  int V = adj.size();
+  vector&lt;int&gt; dist(V, INT_MAX);
+
+  priority_queue&lt;pair&lt;int, int&gt;,
+    vector &lt;pair&lt;int, int&gt;&gt;,
+    greater &lt;pair&lt;int, int&gt;&gt; pq;
+
+  dist[src] = 0;
+  pq.push({0, src});
+
+  while (!pq.empty()) {
+    int u = pq.top().second;
+    pq.pop();
+
+    for (auto edge : adj[u]) {
+      int v = edge.first;
+      int w = edge.second;
+
+      if (dist[u] + w < dist[v]) {
+        dist[v] = dist[u] + w;
+        pq.push({dist[v], v});
+      }
+    }
+  }
+}
+        </code></pre>
+      </section>
+
+      <!-- Knapsack -->
+      <section id="knapsack" class="algorithm-section">
+        <h2>Knapsack (Fractional) <span class="algo-badge badge-greedy"><span class="algo-dot" aria-hidden="true"></span>Greedy</span></h2>
+        <pre><code>
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+struct Item {
+    int value, weight;
+};
+
+bool cmp(Item a, Item b) {
+    return (double)a.value / a.weight > (double)b.value / b.weight;
+}
+
+double fractionalKnapsack(int W, Item a[], int n) {
+    sort(a, a + n, cmp);
+
+    double ans = 0.0;
+
+    for (int i = 0; i < n; i++) {
+        if (a[i].weight <= W) {
+            W -= a[i].weight;
+            ans += a[i].value;
+        } else {
+            ans += a[i].value * ((double)W / a[i].weight);
+            break;
+        }
+    }
+
+    return ans;
+}
+        </code></pre>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        © 2026 All Rights Reserved<br>
+        Developed by <strong>Mohamed Khaled</strong>
+      </p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/mohamed-khaled-a314792ab/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/mohamedkhaledcs" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" defer></script>
+  <script src="../js/highlight.js"></script>
+  <script src="../js/badge-inject.js"></script>
+  <script src="../js/theme.js"></script>
+</body>
+</html>

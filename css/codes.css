@@ -1,0 +1,288 @@
+/* ===============================
+   Codes Page Base
+================================ */
+.codes-section {
+  padding: 28px;
+}
+
+/* ===============================
+   Section Titles
+================================ */
+.codes-section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+  color: var(--primary-dark);
+}
+
+/* ===============================
+   Code Description
+================================ */
+.codes-section p {
+  max-width: 850px;
+  margin-bottom: 14px;
+  color: var(--text-muted);
+}
+
+/* ===============================
+   Arabic Explanation (RTL)
+================================ */
+.codes-section .arabic {
+  direction: rtl;
+  text-align: right;
+  background: var(--bg-soft);
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border-right: 5px solid var(--primary);
+  margin: 14px 0;
+  color: #334155;
+  line-height: 1.9;
+}
+
+/* ===============================
+   English Explanation
+================================ */
+.codes-section .english {
+  background: #ffffff;
+  padding: 14px 18px;
+  border-left: 4px solid var(--border);
+  margin: 12px 0;
+  color: var(--text-muted);
+}
+
+/* ===============================
+   Code Wrapper
+================================ */
+.code-wrapper {
+  position: relative;
+  margin-top: 18px;
+}
+
+/* ===============================
+   Code Block
+================================ */
+.code-wrapper pre {
+  background: #020617;
+  color: #e5e7eb;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* ===============================
+   Copy Button
+================================ */
+.copy-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  border-radius: 8px;
+  cursor: pointer;
+  opacity: 0.98;
+  box-shadow: 0 4px 10px rgba(37,99,235,0.18);
+  transition: transform 160ms ease, opacity 120ms ease;
+  z-index: 5;
+}
+
+.copy-btn:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.copy-btn:active {
+  transform: translateY(0);
+}
+
+.copy-btn:focus {
+  outline: 2px solid rgba(37,99,235,0.25);
+  outline-offset: 2px;
+}
+
+/* ===============================
+   Algorithm Type Badge (unified)
+   - use .algo-badge with a small .algo-dot
+   - variants: .badge-sorting, .badge-search, .badge-graph, .badge-greedy, .badge-dp, .badge-concept
+================================ */
+.algo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+}
+
+.algo-badge .algo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Variants */
+.badge-sorting { background: linear-gradient(135deg,#f8fafc,#eef2ff); color: #3730a3; }
+.badge-sorting .algo-dot { background: #6366f1; }
+
+.badge-search { background: linear-gradient(135deg,#f0f9ff,#e0f2fe); color: #0c4a6e; }
+.badge-search .algo-dot { background: #0284c7; }
+
+.badge-graph { background: linear-gradient(135deg,#fff7ed,#ffedd5); color: #92400e; }
+.badge-graph .algo-dot { background: #f97316; }
+
+.badge-greedy { background: linear-gradient(135deg,#eef9f8,#e6fffa); color: #065f46; }
+.badge-greedy .algo-dot { background: #06b6d4; }
+
+.badge-dp { background: linear-gradient(135deg,#fff7ff,#f3e8ff); color: #5b21b6; }
+.badge-dp .algo-dot { background: #7c3aed; }
+
+.badge-concept { background: linear-gradient(135deg,#f8fafc,#fff); color: #374151; }
+.badge-concept .algo-dot { background: #94a3b8; }
+
+/* Place badge right next to H2 titles where used */
+.algorithm-section h2,
+.knapsack-section h2,
+.other-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+/* ===============================
+   Time Complexity Box
+================================ */
+.code-time {
+  background: #ecfeff;
+  border-left: 5px solid #06b6d4;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+
+.code-time strong {
+  color: #0e7490;
+}
+
+/* ===============================
+   Divider Between Codes
+================================ */
+.codes-section:not(:last-child)::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--border);
+  margin-top: 30px;
+}
+
+/* ===============================
+   Highlight Different Algorithms
+================================ */
+.sorting-code {
+  background: linear-gradient(
+    135deg,
+    #f8fafc,
+    #eef2ff
+  );
+  border-left: 6px solid #6366f1;
+}
+
+.search-code {
+  background: linear-gradient(
+    135deg,
+    #f0f9ff,
+    #e0f2fe
+  );
+  border-left: 6px solid #0284c7;
+}
+
+.graph-code {
+  background: linear-gradient(
+    135deg,
+    #fff7ed,
+    #ffedd5
+  );
+  border-left: 6px solid #f97316;
+}
+
+/* ===============================
+   Responsive
+================================ */
+/* Tablet adjustments (<= 900px) and mobile tweaks (<= 480px) */
+@media (max-width: 900px) {
+  .codes-section {
+    padding: 20px;
+  }
+
+  .codes-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .code-wrapper pre {
+    font-size: 0.86rem;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  /* shrink badges slightly on tablet */
+  .algo-badge {
+    padding: 5px 8px;
+    font-size: 0.78rem;
+  }
+
+  .copy-btn {
+    top: 10px;
+    right: 10px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .codes-section {
+    padding: 16px;
+  }
+
+  .codes-section h2 {
+    font-size: 1.25rem;
+  }
+
+  .code-wrapper pre {
+    font-size: 0.78rem;
+    padding: 12px;
+    border-radius: 10px;
+    line-height: 1.45;
+  }
+
+  .copy-btn {
+    top: 8px;
+    right: 8px;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    box-shadow: 0 6px 14px rgba(37,99,235,0.12);
+  }
+
+  /* allow the badge to wrap and remain visible */
+  .algo-badge {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+
+  /* ensure headings wrap gracefully */
+  .algorithm-section h2,
+  .knapsack-section h2,
+  .other-section h2 {
+    font-size: 1.25rem;
+    gap: 8px;
+  }
+}

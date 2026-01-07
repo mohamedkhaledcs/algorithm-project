@@ -1,0 +1,168 @@
+/* ===============================
+   Comparisons Page Base
+================================ */
+.comparison-section {
+  padding: 26px;
+}
+
+/* ===============================
+   Section Titles
+================================ */
+.comparison-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+  color: var(--primary-dark);
+}
+
+/* ===============================
+   Comparison Description
+================================ */
+.comparison-section p {
+  max-width: 850px;
+  margin-bottom: 14px;
+}
+
+/* ===============================
+   Arabic Mix Paragraph
+================================ */
+.comparison-section .arabic {
+  direction: rtl;
+  text-align: right;
+  background: var(--bg-soft);
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border-right: 5px solid var(--primary);
+  margin: 14px 0;
+  color: #334155;
+}
+
+/* ===============================
+   Comparison Tables (Main)
+================================ */
+.comparison-section table {
+  margin-top: 16px;
+}
+
+.comparison-section th {
+  background: #f1f5f9;
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.comparison-section td {
+  color: #334155;
+}
+
+/* ===============================
+   Row Highlight
+================================ */
+.comparison-section tr:hover td {
+  background: #f8fafc;
+}
+
+/* ===============================
+   BFS vs DFS Table Special
+================================ */
+.bfs-dfs table th:first-child {
+  background: #e0f2fe;
+}
+
+.bfs-dfs table th:last-child {
+  background: #fef3c7;
+}
+
+/* ===============================
+   Best / Worst / Average Box
+================================ */
+.case-note {
+  background: #fff7ed;
+  border-left: 5px solid #f97316;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+
+.case-note strong {
+  color: #c2410c;
+}
+
+/* ===============================
+   Time vs Space Highlight
+================================ */
+.time-space {
+  background: linear-gradient(
+    135deg,
+    #f0f9ff,
+    #e0f2fe
+  );
+  border-left: 6px solid #0284c7;
+}
+
+/* ===============================
+   Search Comparison Highlight
+================================ */
+.search-compare {
+  background: linear-gradient(
+    135deg,
+    #f8fafc,
+    #eef2ff
+  );
+  border-left: 6px solid #6366f1;
+}
+
+/* ===============================
+   Exam Tip Box
+================================ */
+.exam-tip {
+  background: #ecfeff;
+  border-left: 5px solid #06b6d4;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.exam-tip strong {
+  color: #0e7490;
+}
+
+/* ===============================
+   Lists Inside Comparison
+================================ */
+.comparison-section ul {
+  margin: 10px 0 10px 20px;
+}
+
+.comparison-section li {
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+/* ===============================
+   Section Divider
+================================ */
+.comparison-section:not(:last-child)::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--border);
+  margin-top: 30px;
+}
+
+/* ===============================
+   Responsive
+================================ */
+@media (max-width: 768px) {
+  .comparison-section {
+    padding: 20px;
+  }
+
+  .comparison-section h2 {
+    font-size: 1.35rem;
+  }
+
+  table {
+    font-size: 0.85rem;
+  }
+}

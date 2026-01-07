@@ -1,0 +1,133 @@
+/* ===============================
+   Important Page Base
+================================ */
+.algorithm-section {
+  position: relative;
+  padding: 28px;
+}
+
+/* ===============================
+   Algorithm Titles
+================================ */
+.algorithm-section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+  color: var(--primary-dark);
+}
+
+/* ===============================
+   Algorithm Description
+================================ */
+.algorithm-section p {
+  max-width: 800px;
+  margin-bottom: 12px;
+}
+
+/* ===============================
+   Arabic Explanation (RTL)
+================================ */
+.algorithm-section .arabic {
+  direction: rtl;
+  text-align: right;
+  background: var(--bg-soft);
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border-right: 5px solid var(--primary);
+  color: #334155;
+  margin: 14px 0;
+  line-height: 1.9;
+}
+
+/* ===============================
+   English Explanation
+================================ */
+.algorithm-section .english {
+  background: #fefefe;
+  padding: 12px 16px;
+  border-left: 4px solid var(--border);
+  margin: 12px 0;
+  color: var(--text-muted);
+}
+
+/* ===============================
+   Time Complexity Box
+================================ */
+.time-box {
+  background: #ecfeff;
+  border-left: 5px solid #06b6d4;
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  margin: 16px 0;
+  font-size: 0.9rem;
+}
+
+.time-box strong {
+  color: #0e7490;
+}
+
+/* ===============================
+   Code Area
+================================ */
+.algorithm-section pre {
+  margin-top: 18px;
+}
+
+/* ===============================
+   Algorithm Divider
+================================ */
+.algorithm-section:not(:last-child)::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--border);
+  margin-top: 28px;
+}
+
+/* ===============================
+   BFS / DFS Special Highlight
+================================ */
+.graph-algorithm {
+  background: linear-gradient(
+    135deg,
+    #f0f9ff,
+    #e0f2fe
+  );
+  border-left: 6px solid #0284c7;
+}
+
+/* ===============================
+   Dijkstra Highlight
+================================ */
+.dijkstra {
+  background: linear-gradient(
+    135deg,
+    #fff7ed,
+    #ffedd5
+  );
+  border-left: 6px solid #f97316;
+}
+
+/* ===============================
+   Lists Inside Algorithms
+================================ */
+.algorithm-section ul {
+  margin: 10px 0 10px 20px;
+}
+
+.algorithm-section li {
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+/* ===============================
+   Responsive
+================================ */
+@media (max-width: 768px) {
+  .algorithm-section {
+    padding: 22px;
+  }
+
+  .algorithm-section h2 {
+    font-size: 1.4rem;
+  }
+}

@@ -1,0 +1,685 @@
+/* ===============================
+   Design System Variables
+================================ */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --secondary: #0f172a;
+
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-soft: #f1f5f9;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+
+  --border: #e2e8f0;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 6px 20px rgba(0,0,0,0.08);
+
+  --font-main: 'Segoe UI', Tahoma, Arial, sans-serif;
+  --container-width: 1100px;
+  --code-bg: #f6f8fa; /* light code background (default) */
+  --code-color: #0f172a;
+}
+
+/* Use the code background variable */
+pre {
+  background: var(--code-bg);
+  color: var(--code-color);
+  padding: 18px;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin: 16px 0;
+  box-shadow: var(--shadow-md);
+}
+
+
+/* ===============================
+   Reset
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.8;
+}
+
+/* ===============================
+   Typography
+================================ */
+h1 {
+  font-size: 2.3rem;
+  margin-bottom: 14px;
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+p {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+strong {
+  color: var(--text-main);
+}
+
+/* ===============================
+   Links
+================================ */
+a {
+  text-decoration: none;
+  color: var(--primary);
+  transition: 0.3s;
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+/* ===============================
+   Cards (أساس كل الصفحات)
+================================ */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===============================
+   Arabic Mix Text
+================================ */
+.arabic-text {
+  direction: rtl;
+  text-align: right;
+  background: var(--bg-soft);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-right: 4px solid var(--primary);
+  color: #334155;
+  margin: 12px 0;
+}
+
+/* ===============================
+   Landing / Index styles
+================================ */
+.index-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: linear-gradient(180deg, rgba(37,99,235,0.04), rgba(99,102,241,0.02));
+}
+
+.index-content {
+  max-width: 880px;
+  text-align: center;
+  background: var(--bg-card);
+  padding: 36px 36px 40px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(15,23,42,0.06);
+  border: 1px solid rgba(15,23,42,0.02);
+}
+
+.site-brand {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.95rem;
+  letter-spacing: 0.6px;
+  margin-bottom: 10px;
+}
+
+.index-title {
+  font-size: 2.1rem;
+  margin: 6px 0 10px;
+  color: var(--text-main);
+}
+
+.index-sub {
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.index-grid {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.enter-btn.section-btn {
+  padding: 14px 26px;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+
+.index-desc {
+  color: var(--text-muted);
+  max-width: 640px;
+  margin: 0 0 0.5rem 0;
+}
+
+@media (max-width: 720px) {
+  .index-content { padding: 24px; }
+  .index-title { font-size: 1.6rem; }
+  .index-grid { gap: 12px; }
+  .enter-btn.section-btn { width: 100%; }
+}
+
+/* ===============================
+   Study links styling
+================================ */
+.study-links-section p {
+  color: var(--text-muted);
+  max-width: 780px;
+  margin: 0 auto 8px;
+  text-align: center;
+}
+
+.study-links {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 10px;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.study-links li a {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--primary);
+  background: var(--bg-soft);
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: background 160ms ease, transform 120ms ease;
+}
+
+.study-links li a:hover {
+  background: linear-gradient(90deg, rgba(37,99,235,0.06), rgba(99,102,241,0.03));
+  transform: translateY(-2px);
+}
+
+.study-links li a::before {
+  content: "🔗";
+  display: inline-block;
+}
+
+/* ===============================
+   Home page center layout
+================================ */
+.home-page .home-section {
+  text-align: center;
+}
+
+/* Keep Arabic blocks right-aligned for readability */
+.home-page .home-section .arabic-text {
+  text-align: right;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Keep exam style box left-aligned for lists and steps */
+.home-page .exam-style .exam-box {
+  text-align: left;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* Ensure section buttons are centered */
+.home-page .home-section .section-btn {
+  display: inline-block;
+  margin: 14px auto 0;
+}
+
+/* Center h2 headings inside home sections */
+.home-page .home-section h2 {
+  text-align: center;
+}
+
+/* When sidebar closed: center textual content in the main column */
+body.sidebar-closed .page-content {
+  text-align: center;
+}
+
+/* Apply centered alignment to common text elements, but keep code/exam boxes left-aligned for readability */
+body.sidebar-closed .page-content h1,
+body.sidebar-closed .page-content h2,
+body.sidebar-closed .page-content p,
+body.sidebar-closed .page-content .arabic-text {
+  text-align: center;
+}
+
+/* Keep code blocks, pre, exam boxes, and tables left-aligned for readability */
+body.sidebar-closed .page-content pre,
+body.sidebar-closed .page-content code,
+body.sidebar-closed .page-content .exam-box,
+body.sidebar-closed .page-content table {
+  text-align: left;
+}
+
+/* Ensure section buttons stay centered */
+body.sidebar-closed .page-content .section-btn {
+  margin-left: auto;
+  margin-right: auto;
+  display: inline-block;
+}
+
+/* ===============================
+   Exam box: LTR/RTL handling
+================================ */
+.home-page .exam-style .exam-box [lang="ar"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.home-page .exam-style .exam-box [lang="en"] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Allow inline English inside Arabic to stay LTR */
+.home-page .exam-style .exam-box [lang="ar"] span[lang="en"] {
+  direction: ltr;
+  unicode-bidi: embed;
+  display: inline-block;
+}
+
+/* Nested sub-list inside exam list */
+.home-page .exam-style .exam-box .exam-list .sub-list {
+  margin-top: 6px;
+  margin-bottom: 6px;
+  padding-left: 18px;
+  list-style-type: disc;
+}
+
+.home-page .exam-style .exam-box .exam-list .sub-list li {
+  margin-bottom: 6px;
+}
+
+.home-page .exam-style .exam-box .exam-list .sub-list .sub-sub-list {
+  margin-top: 6px;
+  margin-bottom: 6px;
+  padding-left: 16px;
+  list-style-type: circle;
+}
+
+.home-page .exam-style .exam-box .exam-list .sub-list .sub-sub-list li {
+  margin-bottom: 6px;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+}
+
+/* Footer icon styles */
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  color: var(--text-muted);
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+.footer-links svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  fill: currentColor;
+}
+
+
+/* ===============================
+   Buttons
+================================ */
+.section-btn,
+.footer-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  margin-top: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-btn:hover,
+.footer-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* ===============================
+   Code Blocks
+================================ */
+pre {
+  background: #020617;
+  color: #e5e7eb;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin: 16px 0;
+  box-shadow: var(--shadow-md);
+}
+
+/* Dark code styling specifically for Other, Knapsack, Important and Codes pages (override highlight.js light theme) */
+.other-page pre,
+.other-page .code-wrapper pre,
+.knapsack-page pre,
+.knapsack-page .code-wrapper pre,
+.important-page pre,
+.important-page .code-wrapper pre,
+.codes-page pre,
+.codes-page .code-wrapper pre {
+  background: #020617 !important;
+  color: #e5e7eb !important;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin: 16px 0;
+  box-shadow: var(--shadow-md);
+}
+
+/* Inline code color on these pages */
+.other-page code,
+.knapsack-page code,
+.important-page code,
+.codes-page code {
+  color: #e5e7eb !important;
+  background: transparent !important;
+}
+
+code {
+  font-family: Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+/* ===============================
+   Tables (Professional)
+================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin: 20px 0;
+}
+
+th {
+  background: var(--bg-soft);
+  padding: 12px;
+  font-size: 0.9rem;
+}
+
+td {
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+/* ===============================
+   Footer base
+================================ */
+.footer {
+  background: var(--secondary);
+  color: #cbd5f5;
+}
+
+.footer a {
+  color: #93c5fd;
+}
+
+/* ===============================
+   Dark theme (variables override)
+   Toned down for a calmer look with clear text
+================================ */
+body.dark {
+  --bg-main: #071022;
+  --bg-card: #07131a;
+  --bg-soft: #081726;
+  --text-main: #e6eef8;
+  --text-muted: #9fb0c9;
+  --border: #0f2a3c;
+  --primary: #6ea8ff;
+  --primary-dark: #5b9ef0;
+  --code-bg: #021026;
+  --code-color: #e6eef8;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--text-main);
+  min-width: 42px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+
+.theme-toggle[aria-pressed="true"] {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* When pressed we do not remove the button — just visually indicate state */
+.theme-toggle.hidden {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+
+/* Fixed Home button */
+.home-btn {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 1200;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.08);
+  color: var(--text-main);
+  box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+
+.home-btn img {
+  width: 20px;
+  height: 20px;
+  display:block;
+}
+
+.home-btn:hover {
+  transform: translateY(-3px);
+}
+
+.home-btn:focus {
+  outline: 2px solid rgba(255,255,255,0.12);
+  outline-offset: 2px;
+}
+
+/* Tooltip shown only on larger screens */
+.home-btn[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 70px;
+  right: 18px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  /* hide tooltip on smaller screens */
+  .home-btn[data-tooltip]:hover::after { display: none; }
+}
+
+@media (max-width: 640px) {
+  /* hide home button completely on very small screens */
+  .home-btn { display: none; }
+
+  /* allow nav to scroll horizontally on tiny screens */
+  .nav-links {
+    overflow-x: auto;
+    gap: 10px;
+    padding: 6px 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-links li { white-space: nowrap; }
+}
+
+/* Sidebar toggle inside sidebar — glassy, icon-only, absolute top-right */
+.sidebar {
+  position: relative; /* ensure absolute toggle positions correctly */
+}
+
+.sidebar .sidebar-toggle {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.06);
+  color: var(--text-main);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px rgba(2,6,23,0.06);
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+
+.sidebar .sidebar-toggle svg { width: 18px; height: 18px; display: block; fill: currentColor; }
+.sidebar .sidebar-toggle img { width: 18px; height: 18px; display: block; }
+
+.sidebar-reveal img { width: 20px; height: 20px; display: block; }
+
+.sidebar .sidebar-toggle:hover { transform: translateY(-2px); background: linear-gradient(90deg, rgba(37,99,235,0.04), rgba(99,102,241,0.02)); color: var(--primary); border-color: var(--border); }
+
+@media (max-width: 900px) {
+  /* make the toggle slightly larger on small screens */
+  .sidebar .sidebar-toggle { width: 46px; height: 46px; right: 8px; top: 8px; }
+} 
+
+/* small reveal button when sidebar hidden (glassy like Home) */
+.sidebar-reveal {
+  position: fixed;
+  left: 12px;
+  top: 72px;
+  z-index: 1300;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+  color: var(--text-main);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.08);
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+}
+
+/* When sidebar closed, show reveal button */
+body.sidebar-closed .sidebar-reveal { display: inline-flex; }
+
+/* Collapse the sidebar and change the layout to a single column */
+body.sidebar-closed .page-layout {
+  grid-template-columns: 0 1fr !important;
+  gap: 0 !important;
+}
+
+body.sidebar-closed .sidebar {
+  width: 0 !important; /* collapse width to remove visible gap */
+  min-width: 0 !important; /* ensure min width doesn't block collapse */
+  padding: 0 !important;
+  border-right: none !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  transform: translateX(-100%); /* slide out fully */
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Ensure the sidebar becomes non-focusable/hidden from assistive tech when closed */
+body.sidebar-closed .sidebar[aria-hidden="true"] { display: none; }
+
+/* Center main content when sidebar closed */
+body.sidebar-closed .page-content {
+  max-width: var(--container-width);
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+
+
+/* small animation for reveal button */
+.sidebar-reveal:hover { transform: translateY(-2px); }
+
+

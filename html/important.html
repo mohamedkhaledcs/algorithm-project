@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Algorithm Project | Important Algorithms</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/codes.css">
+  <!-- Highlight.js theme -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Important algorithms: explanations (AR/EN) + C++ code and complexities.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+
+<body class="important-page">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">Algo Revision</div>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="important.html" class="active">Important</a></li>
+      <li><a href="codes.html">Codes</a></li>
+      <li><a href="definitions.html">Definitions</a></li>
+      <li><a href="comparisons.html">Comparisons</a></li>
+      <li><a href="other.html">Other</a></li>
+      <li><a href="knapsack.html">Knapsack</a></li>
+      <li><a href="mcq.html">MCQ</a></li>
+    </ul>
+  <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+  </nav>
+
+  <div class="page-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3>Important Algorithms</h3>
+      <ul class="sidebar-links">
+        <li><a href="#bubble">Bubble Sort</a></li>
+        <li><a href="#insertion">Insertion Sort</a></li>
+        <li><a href="#heap">Heap Sort</a></li>
+        <li><a href="#binary">Binary Search</a></li>
+        <li><a href="#bfs">BFS</a></li>
+        <li><a href="#dfs">DFS</a></li>
+        <li><a href="#dijkstra">Dijkstra</a></li>
+      </ul>
+    </aside>
+
+    <!-- Content -->
+    <main class="page-content">
+
+      <header class="page-header">
+        <h1>Important Algorithms</h1>
+        <p>
+          This page contains the most important algorithms in the syllabus
+          with explanation and full C++ implementation.
+        </p>
+        <div class="arabic-text">
+          الشرح عربي Mix + English، والكود بنفس ستايل المحاضرة.
+        </div>
+      </header>
+
+      <!-- Bubble Sort -->
+      <section id="bubble" class="algorithm-section">
+        <h2>Bubble Sort <span class="algo-badge badge-sorting"><span class="algo-dot" aria-hidden="true"></span>Sorting</span></h2>
+
+        <div class="arabic-text">
+          Bubble Sort Algorithm بسيط،
+          بنقارن كل عنصر باللي بعده ولو الترتيب غلط بنعمل swap.
+          بنكرر ده أكتر من مرة لحد ما ال array تبقى مترتبة.
+        </div>
+
+        <p><strong>English:</strong><br>
+          Bubble Sort is a simple sorting algorithm that repeatedly compares
+          adjacent elements and swaps them if they are in the wrong order.
+        </p>
+
+        <pre><code>
+void bubbleSort(int arr[], int n) {
+  for (int i = 0; i < n - 1; i++) {
+    for (int j = 0; j < n - i - 1; j++) {
+      if (arr[j] > arr[j + 1]) {
+        swap(arr[j], arr[j + 1]);
+      }
+    }
+  }
+}
+        </code></pre>
+
+        <p><strong>Time Complexity:</strong><br>
+          Best: O(n)<br>
+          Average: O(n²)<br>
+          Worst: O(n²)
+        </p>
+      </section>
+
+      <!-- Insertion Sort -->
+      <section id="insertion" class="algorithm-section">
+        <h2>Insertion Sort <span class="algo-badge badge-sorting"><span class="algo-dot" aria-hidden="true"></span>Sorting</span></h2>
+
+        <div class="arabic-text">
+          Insertion Sort بيشتغل زي ترتيب الكوتشينة،
+          كل عنصر جديد بنحطه في مكانه الصح بالنسبة للي قبله.
+        </div>
+
+        <p><strong>English:</strong><br>
+          Insertion Sort builds the sorted array one element at a time.
+        </p>
+
+        <pre><code>
+void insertionSort(int arr[], int n) {
+  for (int i = 1; i < n; i++) {
+    int key = arr[i];
+    int j = i - 1;
+
+    while (j >= 0 && arr[j] > key) {
+      arr[j + 1] = arr[j];
+      j--;
+    }
+    arr[j + 1] = key;
+  }
+}
+        </code></pre>
+
+        <p><strong>Time Complexity:</strong> O(n²)</p>
+      </section>
+
+      <!-- Heap Sort -->
+      <section id="heap" class="algorithm-section">
+        <h2>Heap Sort <span class="algo-badge badge-sorting"><span class="algo-dot" aria-hidden="true"></span>Sorting</span></h2>
+
+        <div class="arabic-text">
+          Heap Sort بيعتمد على Binary Heap،
+          وبنطلع أكبر عنصر ونحطه في مكانه الصح.
+        </div>
+
+        <p><strong>English:</strong><br>
+          Heap Sort is a comparison-based sorting technique based on Binary Heap.
+        </p>
+
+        <pre><code>
+void heapify(int arr[], int n, int i) {
+  int largest = i;
+  int left = 2*i + 1;
+  int right = 2*i + 2;
+
+  if (left < n && arr[left] > arr[largest])
+    largest = left;
+
+  if (right < n && arr[right] > arr[largest])
+    largest = right;
+
+  if (largest != i) {
+    swap(arr[i], arr[largest]);
+    heapify(arr, n, largest);
+  }
+}
+
+void heapSort(int arr[], int n) {
+  for (int i = n/2 - 1; i >= 0; i--)
+    heapify(arr, n, i);
+
+  for (int i = n - 1; i > 0; i--) {
+    swap(arr[0], arr[i]);
+    heapify(arr, i, 0);
+  }
+}
+        </code></pre>
+
+        <p><strong>Time Complexity:</strong> O(n log n)</p>
+      </section>
+
+      <!-- Binary Search -->
+      <section id="binary" class="algorithm-section">
+        <h2>Binary Search</h2>
+
+        <div class="arabic-text">
+          Binary Search بيشتغل على array مترتبة،
+          وكل مرة بيقسم نطاق البحث للنص.
+        </div>
+
+        <p><strong>English:</strong><br>
+          Binary Search finds an element by repeatedly dividing the search range.
+        </p>
+
+        <pre><code>
+int binarySearch(int arr[], int n, int key) {
+  int left = 0, right = n - 1;
+
+  while (left <= right) {
+    int mid = (left + right) / 2;
+
+    if (arr[mid] == key)
+      return mid;
+    else if (arr[mid] < key)
+      left = mid + 1;
+    else
+      right = mid - 1;
+  }
+  return -1;
+}
+        </code></pre>
+
+        <p><strong>Time Complexity:</strong> O(log n)</p>
+      </section>
+
+      <!-- BFS -->
+      <section id="bfs" class="algorithm-section">
+        <h2>Breadth First Search (BFS) <span class="algo-badge badge-graph"><span class="algo-dot" aria-hidden="true"></span>Graph</span></h2>
+
+        <div class="arabic-text">
+          BFS Algorithm بيمشي في الجراف level by level
+          باستخدام Queue، وبيبدأ من node معينة.
+        </div>
+
+        <p><strong>English:</strong><br>
+          BFS explores all the neighboring nodes at the present depth
+          before moving to nodes at the next depth level.
+        </p>
+
+        <pre><code>
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+vector&lt;int&gt; bfs(vector&lt;vector&lt;int&gt;&gt;&amp; adj) {
+  int V = adj.size();
+  vector&lt;bool&gt; visited(V, false);
+  vector&lt;int&gt; res;
+  queue&lt;int&gt; q;
+
+  visited[0] = true;
+  q.push(0);
+
+  while (!q.empty()) {
+    int curr = q.front();
+    q.pop();
+    res.push_back(curr);
+
+    for (int x : adj[curr]) {
+      if (!visited[x]) {
+        visited[x] = true;
+        q.push(x);
+      }
+    }
+  }
+  return res;
+}
+        </code></pre>
+
+        <p><strong>Time Complexity:</strong> O(V + E)</p>
+      </section>
+
+      <!-- DFS -->
+      <section id="dfs" class="algorithm-section">
+        <h2>Depth First Search (DFS)</h2>
+
+        <div class="arabic-text">
+          DFS بيمشي في الجراف بعمق،
+          يعني يدخل في المسار لآخره وبعدين يرجع،
+          وبيستخدم Recursion أو Stack.
+        </div>
+
+        <p><strong>English:</strong><br>
+          DFS explores as far as possible along each branch
+          before backtracking.
+        </p>
+
+        <pre><code>
+#include &lt;vector&gt;
+using namespace std;
+
+void dfsRec(vector&lt;vector&lt;int&gt;&gt;&amp; adj,
+            vector&lt;bool&gt;&amp; visited,
+            int s,
+            vector&lt;int&gt;&amp; res) {
+
+  visited[s] = true;
+  res.push_back(s);
+
+  for (int x : adj[s]) {
+    if (!visited[x]) {
+      dfsRec(adj, visited, x, res);
+    }
+  }
+}
+
+vector&lt;int&gt; dfs(vector&lt;vector&lt;int&gt;&gt;&amp; adj) {
+  vector&lt;bool&gt; visited(adj.size(), false);
+  vector&lt;int&gt; res;
+  dfsRec(adj, visited, 0, res);
+  return res;
+}
+        </code></pre>
+
+        <p><strong>Time Complexity:</strong> O(V + E)</p>
+      </section>
+
+      <!-- Dijkstra -->
+      <section id="dijkstra" class="algorithm-section">
+        <h2>Dijkstra Algorithm</h2>
+
+        <div class="arabic-text">
+          Dijkstra Algorithm بتستخدم علشان نجيب أقصر مسار
+          من source node لباقي ال nodes في weighted graph.
+        </div>
+
+        <p><strong>English:</strong><br>
+          Dijkstra’s algorithm finds the shortest paths
+          from a source vertex to all other vertices.
+        </p>
+
+        <pre><code>
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+#include &lt;climits&gt;
+using namespace std;
+
+void dijkstra(vector&lt;vector&lt;pair&lt;int,int&gt;&gt;&amp; adj, int src) {
+  int V = adj.size();
+  vector&lt;int&gt; dist(V, INT_MAX);
+
+  priority_queue&lt;pair&lt;int,int&gt;,
+                 vector&lt;pair&lt;int,int&gt;&gt;,
+                 greater&lt;pair&lt;int,int&gt;&gt; pq;
+
+  dist[src] = 0;
+  pq.push({0, src});
+
+  while (!pq.empty()) {
+    int u = pq.top().second;
+    pq.pop();
+
+    for (auto edge : adj[u]) {
+      int v = edge.first;
+      int weight = edge.second;
+
+      if (dist[u] + weight < dist[v]) {
+        dist[v] = dist[u] + weight;
+        pq.push({dist[v], v});
+      }
+    }
+  }
+}
+        </code></pre>
+
+        <p><strong>Time Complexity:</strong> O((V + E) log V)</p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-text">
+        © 2026 All Rights Reserved<br>
+        Developed by <strong>Mohamed Khaled</strong>
+      </p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/mohamed-khaled-a314792ab/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/mohamedkhaledcs" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/copy-code.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js" defer></script>
+  <script src="../js/highlight.js"></script>
+  <script src="../js/badge-inject.js"></script>
+  <script src="../js/theme.js"></script>
+
+</body>
+</html>
